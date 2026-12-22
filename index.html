@@ -659,8 +659,9 @@
     }
 
     .hero-tagline .morph-wrap {
-      min-width: 2.7em;
+      width: 3.3em;
       height: 1.12em;
+      min-width: 3.3em;
       margin: 0 .1em 0 0;
       justify-items: center;
       vertical-align: -.1em;
@@ -753,12 +754,12 @@
       border: 1px solid rgba(245,245,242,.2);
       background: rgba(15,15,15,.9);
       box-shadow: 0 28px 90px rgba(0,0,0,.4);
-      font: 12px/1.65 "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font: 13px/1.65 "Geist Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     }
 
     .terminal-bar {
       display: flex;
-      height: 42px;
+      height: 46px;
       align-items: center;
       gap: 7px;
       padding: 0 14px;
@@ -792,7 +793,7 @@
     }
 
     .terminal-body {
-      padding: 17px clamp(14px, 2vw, 22px) 20px;
+      padding: 20px clamp(16px, 2.2vw, 24px) 23px;
     }
 
     .terminal-command {
@@ -961,6 +962,25 @@
       transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
     }
 
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-build-link {
+      color: var(--ink);
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color .2s ease;
+    }
+
+    .project-build-link:hover {
+      color: #b7b7b2;
+    }
+
     .paper-link span {
       display: grid;
       width: 30px;
@@ -1033,6 +1053,153 @@
       color: var(--ink);
     }
 
+    .email-contact {
+      justify-content: flex-start;
+      min-height: 92px;
+    }
+
+    .email-contact:hover,
+    .email-contact:focus-within {
+      padding-inline: 0;
+      color: var(--ink);
+    }
+
+    .email-contact:hover::before,
+    .email-contact:focus-within::before {
+      transform: scaleY(0);
+    }
+
+    .email-trigger {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: opacity .25s ease, transform .4s var(--ease), visibility 0s linear .3s;
+    }
+
+    .email-trigger strong {
+      font-size: clamp(32px, 6vw, 70px);
+      font-weight: 400;
+      letter-spacing: -.065em;
+      line-height: 1.15;
+    }
+
+    .email-trigger > span {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font: 16px "Geist Mono", "SFMono-Regular", Consolas, monospace;
+      transition: transform .4s var(--ease), background .3s ease, color .3s ease;
+    }
+
+    .email-trigger:hover > span {
+      transform: rotate(45deg) scale(1.13);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .email-reveal {
+      position: absolute;
+      left: 0;
+      display: flex;
+      max-width: 100%;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 7px 6px 17px;
+      border: 1px solid rgba(245,245,242,.2);
+      border-radius: 999px;
+      background: #17171a;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(32px);
+      transition: opacity .35s ease, transform .45s var(--ease);
+    }
+
+    .email-contact .email-address {
+      display: block;
+      width: auto;
+      height: auto;
+      flex: 0 1 auto;
+      min-width: 0;
+      place-items: initial;
+      border: 0;
+      border-radius: 0;
+      color: var(--ink);
+      font: 13px "Geist Mono", "SFMono-Regular", Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .copy-email {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font: 500 13px "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s var(--ease);
+    }
+
+    .copy-email:hover {
+      transform: scale(1.03);
+      background: #fff;
+    }
+
+    .email-contact.is-open .email-trigger {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+
+    .email-contact.is-open .email-reveal {
+      position: relative;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .email-contact:hover .email-address {
+      transform: none;
+    }
+
+    @media (max-width: 420px) {
+      .email-contact {
+        min-height: 76px;
+      }
+
+      .email-reveal {
+        width: 100%;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 4px 5px 4px 10px;
+      }
+
+      .email-contact .email-address {
+        font-size: 8px;
+        letter-spacing: -.04em;
+      }
+
+      .copy-email {
+        min-height: 36px;
+        padding-inline: 11px;
+        font-size: 11px;
+      }
+    }
+
     @media (max-width: 900px) {
       .hero {
         grid-template-columns: minmax(0, 1fr);
@@ -1088,11 +1255,11 @@
       }
 
       .terminal {
-        font-size: 10.5px;
+        font-size: 11px;
       }
 
       .terminal-body {
-        padding-inline: 12px;
+        padding-inline: 14px;
       }
 
       .terminal-output.tree {
@@ -1144,15 +1311,14 @@
           <div class="terminal-body">
             <p class="terminal-command"><span class="terminal-prompt">❯</span><span class="terminal-command-name">whoami</span></p>
             <p class="terminal-output strong">shreel golwala</p>
-            <p class="terminal-output">CPE @ Virginia Tech</p>
+            <p class="terminal-output">CpE @ Virginia Tech</p>
 
             <p class="terminal-command"><span class="terminal-prompt">❯</span><span class="terminal-command-name">experience --list</span></p>
-            <p class="terminal-output tree">├── GraphRAG @ Corning
-├── LLM fine-tuning @ STARS Lab
-└── Bluetooth testing @ Spanalytics</p>
+            <p class="terminal-output tree">├── SWE Intern @ Corning
+└── Researcher @ STARS Lab</p>
 
             <p class="terminal-command"><span class="terminal-prompt">❯</span><span class="terminal-command-name">location</span></p>
-            <p class="terminal-output">Blacksburg, VA</p>
+            <p class="terminal-output">Richmond, VA</p>
             <p class="terminal-command"><span class="terminal-prompt">❯</span><span class="terminal-cursor" aria-hidden="true"></span></p>
           </div>
         </section>
@@ -1163,17 +1329,16 @@
       <div class="section-heading reveal">
         <h2 id="about-title">About</h2>
       </div>
-      <p class="about-intro reveal">I’m a computer engineering student at Virginia Tech working at the intersection of AI, machine learning, and systems. I like taking ideas from research to reliable software that people can use.</p>
+      <p class="about-intro reveal">I'm a computer engineering student at Virginia Tech, building at the intersection of AI, machine learning, and systems. My focus is the path from research to production: turning promising ideas into dependable software that solves real problems for the people who use it.</p>
       <p class="section-kicker reveal">Experience &amp; education</p>
       <div class="timeline">
         <article class="timeline-item reveal">
           <span class="timeline-date">May — Aug 2026</span>
           <div>
-            <h3>Software Engineering Intern, AI</h3>
+            <h3>Software Engineering Intern</h3>
             <p>Corning Incorporated · Corning, NY</p>
             <ul class="timeline-bullets">
-              <li>Built search over Splunk data, cutting diagnostics from hours to minutes.</li>
-              <li>Added change-aware indexing, cutting update compute by 70%; the security team adopted the MCP service.</li>
+              <li>Made Splunk diagnostics conversational: shipped a GraphRAG system and MCP server that cut turnaround from hours to minutes, now used daily by security engineering.</li>
             </ul>
           </div>
           <span class="timeline-kind"></span>
@@ -1182,10 +1347,9 @@
           <span class="timeline-date">Sep 2025 — Jun 2026</span>
           <div>
             <h3>Undergraduate AI Researcher</h3>
-            <p>Hume Center &amp; National Security Institute · STARS Lab</p>
+            <p>Hume Center &amp; National Security Institute · STARS Lab · Blacksburg, VA</p>
             <ul class="timeline-bullets">
-              <li>Led a team building for a collection of 50k+ research papers.</li>
-              <li>Fine-tuned Llama and Mistral, improving retrieval recall by 25% over pretrained baselines.</li>
+              <li>Led a small research team to improve paper discovery, combining fine-tuned LLMs with vector search for 25% better recall at sub-200ms.</li>
             </ul>
           </div>
           <span class="timeline-kind"></span>
@@ -1196,7 +1360,7 @@
             <h3>Cybersecurity ML Engineering Intern</h3>
             <p>Spanalytics · Richmond, VA</p>
             <ul class="timeline-bullets">
-              <li>Built ML-assisted and crash-log analysis, identifying 3× more crash-triggering cases than random testing.</li>
+              <li>Built an ML-guided Bluetooth Link Layer fuzzer for SoC targets over UART/HCI, finding 3x more crash-triggering packets than random fuzzing. Automated scheduling and log analysis, with a GPT-4 agent for crash triage.</li>
             </ul>
           </div>
           <span class="timeline-kind"></span>
@@ -1205,12 +1369,11 @@
           <span class="timeline-date">Aug 2024 — May 2028</span>
           <div>
             <h3>B.S. in Computer Engineering</h3>
-            <p>Virginia Tech · GPA 3.5 / 4.0</p>
+            <p>Virginia Tech</p>
             <ul class="timeline-bullets">
               <li>Coursework: algorithms, systems, probability, linear algebra, and computing hardware.</li>
             </ul>
           </div>
-          <span class="timeline-kind">Education</span>
         </article>
       </div>
     </section>
@@ -1227,9 +1390,12 @@
           </a>
           <div class="project-info">
             <h3>Tangma</h3>
-            <p class="project-description">A Tanh-Guided Activation Function with Learnable Parameters.</p>
+            <p class="project-description">A tanh-guided activation function with learnable parameters.</p>
             <div class="project-meta"><span>arXiv:2507.10560</span><span>2025</span></div>
-            <a class="paper-link" href="https://arxiv.org/abs/2507.10560" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+            <div class="project-actions">
+              <a class="paper-link" href="https://arxiv.org/abs/2507.10560" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+              <a class="project-build-link" href="https://github.com/shreelg/Tangma/blob/main/README.md" target="_blank" rel="noopener noreferrer">How I built this</a>
+            </div>
           </div>
         </article>
         <article class="project-item reveal">
@@ -1238,9 +1404,12 @@
           </a>
           <div class="project-info">
             <h3>ILDR</h3>
-            <p class="project-description">Geometric Early Detection of Grokking.</p>
+            <p class="project-description">Geometric early detection of grokking.</p>
             <div class="project-meta"><span>arXiv:2604.20923</span><span>2026</span></div>
-            <a class="paper-link" href="https://arxiv.org/abs/2604.20923" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+            <div class="project-actions">
+              <a class="paper-link" href="https://arxiv.org/abs/2604.20923" target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+              <a class="project-build-link" href="https://github.com/shreelg/ILDR/blob/main/README.md" target="_blank" rel="noopener noreferrer">How I built this</a>
+            </div>
           </div>
         </article>
       </div>
@@ -1254,9 +1423,16 @@
         <p class="contact-intro reveal">For engineering opportunities, research collaborations, or a good technical conversation, feel free to reach out.</p>
       </div>
       <div class="shell">
-        <a class="contact-link reveal" href="mailto:golwala.shreel@gmail.com">
-          <strong>Email</strong><span aria-hidden="true">↗</span>
-        </a>
+        <div class="contact-link email-contact reveal">
+          <button class="email-trigger" type="button" aria-expanded="false" aria-controls="email-reveal">
+            <strong>Email</strong><span aria-hidden="true">↗</span>
+          </button>
+          <div class="email-reveal" id="email-reveal" aria-hidden="true">
+            <span class="email-address">golwala[dot]shreel@gmail[dot]com</span>
+            <button class="copy-email" type="button" tabindex="-1">Copy email</button>
+          </div>
+          <span class="sr-only email-copy-status" role="status" aria-live="polite"></span>
+        </div>
         <a class="contact-link reveal" href="https://github.com/shreelg" target="_blank" rel="noopener noreferrer">
           <strong>GitHub</strong><span aria-hidden="true">↗</span>
         </a>
@@ -1284,6 +1460,46 @@
 
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
+
+    const emailContact = document.querySelector(".email-contact");
+    const emailTrigger = document.querySelector(".email-trigger");
+    const emailReveal = document.querySelector(".email-reveal");
+    const emailCopyButton = document.querySelector(".copy-email");
+    const emailCopyStatus = document.querySelector(".email-copy-status");
+    const emailAddress = "golwala.shreel@gmail.com";
+
+    emailTrigger.addEventListener("click", () => {
+      const isOpen = emailContact.classList.toggle("is-open");
+      emailTrigger.setAttribute("aria-expanded", String(isOpen));
+      emailReveal.setAttribute("aria-hidden", String(!isOpen));
+      emailCopyButton.setAttribute("tabindex", isOpen ? "0" : "-1");
+      emailCopyStatus.textContent = "";
+      emailCopyButton.textContent = "Copy email";
+    });
+
+    emailCopyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        emailCopyButton.textContent = "Copied!";
+        emailCopyStatus.textContent = "Email copied to clipboard.";
+      } catch (error) {
+        console.error("Could not copy email address.", error);
+        emailCopyButton.textContent = "Copy failed";
+        emailCopyStatus.textContent = "Could not copy email. Select and copy the address.";
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && emailContact.classList.contains("is-open")) {
+        emailContact.classList.remove("is-open");
+        emailTrigger.setAttribute("aria-expanded", "false");
+        emailReveal.setAttribute("aria-hidden", "true");
+        emailCopyButton.setAttribute("tabindex", "-1");
+        emailCopyStatus.textContent = "";
+        emailCopyButton.textContent = "Copy email";
+        emailTrigger.focus();
+      }
+    });
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const revealObserver = new IntersectionObserver((entries, observer) => {
